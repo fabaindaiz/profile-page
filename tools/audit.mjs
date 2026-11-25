@@ -274,6 +274,8 @@ const PATH_EXEMPT = {
   '~/.config/agent-guides/carriers.toml': 'machine-local manifest, outside the repository',
   '~/.config/agent-guides/private-terms.txt': 'machine-local, outside the repository',
   'docs-map.toml': 'named by the installed close skill only where a repository keeps one; this one keeps none',
+  'skills/README.md': 'named by the installed next skill; it lives in the bundle\'s release, not at the repository root',
+  'knowledge/INDEX.md': 'named by the installed next skill; it lives under .agents/, not at the repository root',
 };
 
 function checkDocPaths() {

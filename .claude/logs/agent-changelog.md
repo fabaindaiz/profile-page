@@ -8,6 +8,28 @@ of the file.
 
 ---
 
+## 2026-11-25 · s-115f49-b992a2 — Update agent-guides from 0.0.34 to 0.0.35
+
+**What.** `.agents/` from 0.0.34 to 0.0.35 (`release.py splice`, 130 files, nothing removed; `proposals --prune` removed 0). `install-skills` refreshed `close` and installed `decision-review`, `next` and `user-walk`. For this repository: the close pushes in a command of its own; harvest notes have fixed sections and list frontiers first; `privacy` no longer fails on a unit after a number, technical debt, a working-copy checkout, a release number after release/requires/cuts with no package name before it, a digits-only hash in a code span, a repeat count in braces or an allowance in a table cell.
+
+**Areas.** `.agents/`, `.claude/skills/`, `tools/audit.mjs` (`doc-paths` exempts `skills/README.md` and `knowledge/INDEX.md`, which the installed next skill names and which live in the bundle, not at the root), this log.
+
+**Why.** Keep the repository on the bundle's current release; worked on branch `chore/agent-guides-0.0.35`, merged by the owner.
+
+**Architecture.** ✅ Complies.
+
+**Cards relied on, and the checks that ran.** none.
+
+**Review.** none.
+
+**What went wrong on the way.** Nothing.
+
+**What was left undone.** No push, no merge.
+
+**Measured.** `bundle.py verify`: 0.0.35 verified; `npm run gate`: see the commit.
+
+**Learned.** Nothing new. Captured: 0 learnings, 0 frictions. Nothing needs you.
+
 ## 2026-11-25 · s-115f49-9ec9f2 — Update agent-guides from 0.0.26 to 0.0.34
 
 **What.** `.agents/` from 0.0.26 to 0.0.34 (`release.py splice`, 130 files; `knowledge/areas/behaviour.md`
