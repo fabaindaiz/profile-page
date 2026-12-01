@@ -8,6 +8,28 @@ of the file.
 
 ---
 
+## 2026-12-01 · s-115f49-3f0e79 — Update agent-guides from 0.0.35 to 0.0.40
+
+**What.** `.agents/` from 0.0.35 to 0.0.40 (`release.py splice`, 140 files, nothing removed; `proposals --prune` removed 0). `install-skills` installed `brief`, `edit-docs`, `lanes` and `plan` and refreshed `close`, `decision-review`, `next` and `user-walk`; `knowledge-reviewer.md` was copied from `.agents/agents/` to `.claude/agents/`. For this repository: the reviewer finds its cards with `bundle.py lookup` instead of reading the index; `plan` takes a turn that asks for a plan and runs the `decision-review` round as its step 0; the harvest commits only what it wrote; a decision taken because it was reversible ends its Why with `reverse:`.
+
+**Areas.** `.agents/`, `.claude/skills/`, `.claude/agents/`, `tools/audit.mjs` (`doc-paths` exempts `method/templates/plan.md` and `method/topics/documentation.md`, which the installed close and edit-docs skills name and which live in the bundle, not at the root), this log.
+
+**Why.** Keep the repository on the bundle's current release; worked on branch `chore/agent-guides-0.0.40`, cut from `chore/agent-guides-0.0.35` (which already contains `origin/main`), merged by the owner.
+
+**Architecture.** ✅ Complies. The new skills carry no LOCAL.md; where their words differ from `AGENTS.md`, `AGENTS.md` wins. The knowledge row of the documents table was not touched: the gate passes and it already names the reviewer.
+
+**Cards relied on, and the checks that ran.** none.
+
+**Review.** none.
+
+**What went wrong on the way.** The first `npm run gate` failed `audit:doc-paths`: the installed close and edit-docs skills name two files that live under `.agents/method/`. The same two exemptions as for the 0.0.35 update were added to `tools/audit.mjs`.
+
+**What was left undone.** No merge. `brief`, `edit-docs`, `lanes` and `plan` are installed as shipped, with no LOCAL.md.
+
+**Measured.** `bundle.py verify`: 0.0.40 verified; `npm run gate` in the worktree: 0 failures, 1 advisory that predates this change (`projects.json[9]` has `color`), exit 0. `npm run check` not run (no install, and no source under `src/` changed).
+
+**Learned.** Nothing new. Captured: 0 learnings, 0 frictions. Nothing needs you.
+
 ## 2026-11-25 · s-115f49-b992a2 — Update agent-guides from 0.0.34 to 0.0.35
 
 **What.** `.agents/` from 0.0.34 to 0.0.35 (`release.py splice`, 130 files, nothing removed; `proposals --prune` removed 0). `install-skills` refreshed `close` and installed `decision-review`, `next` and `user-walk`. For this repository: the close pushes in a command of its own; harvest notes have fixed sections and list frontiers first; `privacy` no longer fails on a unit after a number, technical debt, a working-copy checkout, a release number after release/requires/cuts with no package name before it, a digits-only hash in a code span, a repeat count in braces or an allowance in a table cell.

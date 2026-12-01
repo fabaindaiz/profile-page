@@ -276,6 +276,8 @@ const PATH_EXEMPT = {
   'docs-map.toml': 'named by the installed close skill only where a repository keeps one; this one keeps none',
   'skills/README.md': 'named by the installed next skill; it lives in the bundle\'s release, not at the repository root',
   'knowledge/INDEX.md': 'named by the installed next skill; it lives under .agents/, not at the repository root',
+  'method/templates/plan.md': 'named by the installed close skill; it lives under .agents/, not at the repository root',
+  'method/topics/documentation.md': 'named by the installed edit-docs skill; it lives under .agents/, not at the repository root',
 };
 
 function checkDocPaths() {
