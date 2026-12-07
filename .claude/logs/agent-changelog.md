@@ -8,6 +8,20 @@ of the file.
 
 ---
 
+## 2026-12-07 · s-115f49-e0e14a — agent-guides 0.0.40 to 0.0.42
+
+**What.** The bundle in `.agents/` moved from 0.0.40 to 0.0.42 (0.0.41 included), spliced from the home with `release.py splice`; `install-skills` copied the bundle's skills, the new `prefs` among them. What a session here does differently: the guard (`bundle.py hook guard`, active only where the `ag-core` plugin is installed or the settings wire it) refuses a push to `main`, the flags that skip git hooks, discarding uncommitted work, a recursive removal outside the repository and reading or uploading secrets, and asks before a Bash write to a guard or to the settings; the owner's languages are stored with `bundle.py prefs` and stated at the session start, and this repository's documentation language is now `[language] documentation = "en"` in `carrier.toml`, as its instructions already said; the `close` skill lets the agent merge into `main` after the gate and a review unless the repository's own rule keeps merging for the owner (the repository's own rule wins here); the push of `main` stays the owner's. `proposals --prune` removed 0 proposals the home had received.
+
+**Areas.** `.agents/`, `.claude/skills/`, `.agents/carrier.toml` (`[language]`).
+
+**Why.** The owner asked for the release to be carried to this machine's repositories in a meta-session; branch `chore/agent-guides-0.0.42` from `origin/main`, pushed, not merged.
+
+**Review.** A read-only review of this repository's own rules against the release, before the splice. `AGENTS.md` points twice to `.claude/skills/close/LOCAL.md`, which does not exist; and its rule to talk to the user in Spanish now meets the stored conversation preference, which the `prefs` skill says wins (the repository's rule still wins for documentation).
+
+**What was left undone.** Installing the `ag-core` plugin here, which is what turns on the guard and the automatic hooks, is the owner's choice.
+
+**Measured.** `bundle.py verify`: 0.0.42 verified; `install-skills --check`: current; the gate, `npm run gate`: exit 0 (98 record ids in 3 files: 35 defined, 63 cited, 0 of the first scheme; 0 errors, 0 warnings).
+
 ## 2026-12-01 · s-115f49-3f0e79 — Update agent-guides from 0.0.35 to 0.0.40
 
 **What.** `.agents/` from 0.0.35 to 0.0.40 (`release.py splice`, 140 files, nothing removed; `proposals --prune` removed 0). `install-skills` installed `brief`, `edit-docs`, `lanes` and `plan` and refreshed `close`, `decision-review`, `next` and `user-walk`; `knowledge-reviewer.md` was copied from `.agents/agents/` to `.claude/agents/`. For this repository: the reviewer finds its cards with `bundle.py lookup` instead of reading the index; `plan` takes a turn that asks for a plan and runs the `decision-review` round as its step 0; the harvest commits only what it wrote; a decision taken because it was reversible ends its Why with `reverse:`.
