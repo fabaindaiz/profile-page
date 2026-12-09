@@ -8,6 +8,24 @@ of the file.
 
 ---
 
+## 2026-12-09 · s-115f49-ac52cb — agent-guides 0.0.44 to 0.0.45
+
+**What.** The bundle in `.agents/` moved from 0.0.44 to 0.0.45, spliced from the home's tag on the branch `chore/agent-guides-0.0.45`; the splice removed no file. What a session here does differently: hooks never stop a session; the guard explains its questions in the owner's language; activation attempts every change and the repository may refuse one; `log_store` is optional; the gate comes in two tiers. `install-skills` brought the skills up to date; `proposals --prune` removed 0 proposals. The activation (the triage of the changes) is offered at the next session.
+
+**Areas.** `.agents/`, `.claude/skills/`, `tools/audit.mjs`, this changelog.
+
+**Why.** The home carried 0.0.45 to this machine's repositories; the owner runs the gate and the integration at the next session here.
+
+**Architecture.** ✅ Complies: no code of this repository changed.
+
+**Cards relied on, and the checks that ran.** none; `bundle.py verify`: 0.0.45 verified.
+
+**Review.** none: release files and their generated copies.
+
+**What went wrong.** The pre-commit gate failed `audit:doc-paths`: the new close skill names `meta/tracking/machines.md`, which this repository does not keep. Added it to `PATH_EXEMPT` in `tools/audit.mjs`, with its reason, as the other bundle-named paths are.
+
+**What was left undone.** The activation of 0.0.45. `verify` still warns about the `AGENTS.md` rule on merging and pushing `main` (an older release's wording); it is the owner's rule to rewrite or keep.
+
 ## 2026-12-09 · s-115f49-029573 — agent-guides 0.0.43 to 0.0.44
 
 **What.** The bundle in `.agents/` moved from 0.0.43 to 0.0.44, spliced from the home's tag onto the 0.0.43 branch (itself stacked on the 0.0.42 one), in a separate worktree; the splice removed no file. `install-skills` brought the skills up to date and added two, `activate` and `design`; the reviewer was copied to `.claude/agents/` again; `proposals --prune` had nothing to remove. `.claude/settings.json` gains `"sessionUrl": false` in `attribution`, so no session link is added to a commit or pull request. The 0.0.44 activation (hooks, triage) was not run: the next session offers it.

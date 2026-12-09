@@ -277,6 +277,7 @@ const PATH_EXEMPT = {
   'skills/README.md': 'named by the installed next skill; it lives in the bundle\'s release, not at the repository root',
   'knowledge/INDEX.md': 'named by the installed next skill; it lives under .agents/, not at the repository root',
   'method/templates/plan.md': 'named by the installed close skill; it lives under .agents/, not at the repository root',
+  'meta/tracking/machines.md': 'named by the installed close skill only where a repository keeps a machine register; this one keeps none',
   'method/topics/documentation.md': 'named by the installed edit-docs skill; it lives under .agents/, not at the repository root',
 };
 
