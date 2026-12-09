@@ -8,6 +8,22 @@ of the file.
 
 ---
 
+## 2026-12-09 · s-115f49-029573 — agent-guides 0.0.43 to 0.0.44
+
+**What.** The bundle in `.agents/` moved from 0.0.43 to 0.0.44, spliced from the home's tag onto the 0.0.43 branch (itself stacked on the 0.0.42 one), in a separate worktree; the splice removed no file. `install-skills` brought the skills up to date and added two, `activate` and `design`; the reviewer was copied to `.claude/agents/` again; `proposals --prune` had nothing to remove. `.claude/settings.json` gains `"sessionUrl": false` in `attribution`, so no session link is added to a commit or pull request. The 0.0.44 activation (hooks, triage) was not run: the next session offers it.
+
+**Areas.** `.agents/`, `.claude/skills/`, `.claude/agents/`, `.claude/settings.json`.
+
+**Why.** The home carried 0.0.44 to this machine's repositories.
+
+**Architecture.** ✅ Complies: no code of this repository changed.
+
+**Cards relied on, and the checks that ran.** none; `bundle.py verify`: 0.0.44 verified; `npm run gate` before the commit.
+
+**Review.** none: release files and their generated copies.
+
+**What was left undone.** *Committing* (AGENTS.md) still says the merge into `main` and the push wait for the user's word, narrower than the release (the agent merges after the gate and a review, and pushes); `verify` warns of it. It is left for the owner to rewrite or keep with `stale-allow: <reason>`; until then the 0.0.42, 0.0.43 and 0.0.44 branches are pushed and not merged.
+
 ## 2026-12-07 · s-115f49-a4f185 — agent-guides 0.0.42 to 0.0.43
 
 **What.** The bundle in `.agents/` moved from 0.0.42 to 0.0.43, spliced from the home onto the 0.0.42 branch (not yet merged). What a session here does differently: the agent may push `main` itself, after the gate, the trailers and the privacy check, unless this repository's own rule keeps that push for the owner (the repository's own rule wins here); the guard, where it is wired, passes a plain push to `main`, asks before a forced one, a `--mirror`, a deletion of the remote `main` or a remote's `mirror`/`push` setting, and refuses it on a machine whose preferences hold `push_main = "owner"` (`bundle.py prefs`). The guard also reads comments, escapes, ANSI-C quotes and continued lines as bash does.
